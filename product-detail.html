@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - RENSELL</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-store"></i>
+                <div>
+                    <h1><a href="index.html" style="text-decoration: none; color: inherit;">RENSELL</a></h1>
+                    <span>Rent & Sell</span>
+                </div>
+            </div>
+            <div class="search-bar">
+                <input type="text" placeholder="Search products..." id="searchInput">
+                <button><i class="fas fa-search"></i></button>
+            </div>
+            <div class="nav-actions">
+                <button class="cart-btn">
+                    <i class="fas fa-shopping-cart"></i> 
+                    <span id="cartCount" class="badge">0</span>
+                </button>
+                <button class="signin-btn" onclick="openSignIn()" id="signinBtn">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="rent.html"><i class="fas fa-clock"></i> Rent</a></li>
+                <li><a href="sell.html"><i class="fas fa-tag"></i> Buy</a></li>
+                <li><a href="electronics.html"><i class="fas fa-laptop"></i> Electronics</a></li>
+                <li><a href="furniture.html"><i class="fas fa-couch"></i> Furniture</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="product-detail">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Home</a> / <a href="#" id="categoryLink">Category</a> / <span id="productName">Product</span>
+            </div>
+            
+            <div class="product-detail-grid">
+                <div class="product-images">
+                    <img id="mainImage" src="" alt="Product" class="main-image">
+                </div>
+                
+                <div class="product-info-detail">
+                    <h1 id="detailProductName"></h1>
+                    <div class="rating-section">
+                        <span class="stars" id="detailRating"></span>
+                        <span id="ratingCount">(0 ratings)</span>
+                    </div>
+                    
+                    <div class="price-detail">
+                        <div class="current-price">₹<span id="detailPrice"></span></div>
+                        <div class="original-price">₹<span id="detailOriginalPrice"></span></div>
+                        <div class="discount-badge" id="detailDiscount"></div>
+                    </div>
+                    
+                    <div class="product-description">
+                        <h3>Description</h3>
+                        <p id="detailDescription"></p>
+                    </div>
+                    
+                    <div class="product-specs">
+                        <h3>Specifications</h3>
+                        <ul id="specsList">
+                            <li><strong>Category:</strong> <span id="detailCategory"></span></li>
+                            <li><strong>Type:</strong> <span id="detailType"></span></li>
+                            <li><strong>Availability:</strong> <span class="in-stock">In Stock</span></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="product-actions-detail">
+                        <button class="btn-add-cart" onclick="addToCartFromDetail()">
+                            <i class="fas fa-shopping-cart"></i> ADD TO CART
+                        </button>
+                        <button class="btn-buy-now" onclick="buyNow()">
+                            <i class="fas fa-bolt"></i> BUY NOW
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="reviews-section">
+                <h2>Customer Reviews</h2>
+                <div class="review-summary">
+                    <div class="rating-overview">
+                        <h3 id="avgRating">4.8</h3>
+                        <div class="stars">★★★★★</div>
+                        <p>Based on 156 reviews</p>
+                    </div>
+                </div>
+                
+                <div class="reviews-list">
+                    <div class="review-card">
+                        <div class="review-header">
+                            <strong>Rahul Kumar</strong>
+                            <span class="stars">★★★★★</span>
+                        </div>
+                        <p>Excellent product! Worth every penny. Fast delivery and great quality.</p>
+                        <small>2 days ago</small>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-header">
+                            <strong>Priya Sharma</strong>
+                            <span class="stars">★★★★☆</span>
+                        </div>
+                        <p>Good product but slightly expensive. Overall satisfied with the purchase.</p>
+                        <small>1 week ago</small>
+                    </div>
+                    <div class="review-card">
+                        <div class="review-header">
+                            <strong>Amit Patel</strong>
+                            <span class="stars">★★★★★</span>
+                        </div>
+                        <p>Amazing! Exactly as described. Highly recommend to everyone.</p>
+                        <small>2 weeks ago</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 RENSELL. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCart()">&times;</span>
+            <h2><i class="fas fa-shopping-cart"></i> Shopping Cart</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <strong>Total: ₹<span id="cartTotal">0</span></strong>
+            </div>
+            <button class="checkout-btn" onclick="window.location.href='checkout.html'">
+                <i class="fas fa-credit-card"></i> Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <div id="signinModal" class="modal">
+        <div class="modal-content" style="max-width: 400px;">
+            <span class="close" onclick="closeSignIn()">&times;</span>
+            <h2><i class="fas fa-user-circle"></i> Sign In</h2>
+            <form id="signinForm" onsubmit="handleSignIn(event)">
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email</label>
+                    <input type="email" id="email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Password</label>
+                    <input type="password" id="password" required placeholder="Enter your password">
+                </div>
+                <button type="submit" class="signin-submit-btn">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script src="product-detail.js"></script>
+</body>
+</html>
